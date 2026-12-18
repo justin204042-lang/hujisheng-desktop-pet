@@ -33,6 +33,39 @@ function Get-UpdaterWebClient {
     return $client
 }
 
+function Get-UpdateHostExe {
+    # 优先使用当前 PowerShell 7（宿主）；没有时回退系统自带的 Windows PowerShell 5.1。
+    if ($PSVersionTable.PSEdition -eq "Core") {
+        try {
+            $pwshCandidate = Join-Path $PSHOME "pwsh.exe"
+            if (Test-Path -LiteralPath $pwshCandidate) { return $pwshCandidate }
+        }
+        catch { }
+    }
+    $winPs = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
+    if (Test-Path -LiteralPath $winPs) { return $winPs }
+    return "powershell.exe"
+}
+
+function Get-FileSha256Hex {
+    param([string]$Path)
+    # 用 .NET 直接算 SHA-256，不依赖 Get-FileHash cmdlet；避免子进程继承异常 PSModulePath 时找不到命令。
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        $stream = [System.IO.File]::OpenRead($Path)
+        try {
+            $hash = $sha.ComputeHash($stream)
+            return ([System.BitConverter]::ToString($hash) -replace '-', '').ToLowerInvariant()
+        }
+        finally {
+            $stream.Dispose()
+        }
+    }
+    finally {
+        $sha.Dispose()
+    }
+}
+
 function Get-UpdaterText {
     param([string]$Url)
     $client = Get-UpdaterWebClient
@@ -79,36 +112,63 @@ function Get-LatestReleaseInfo {
         [string]$MockFeedPath = "",
         [string]$InstallerPattern = "*-Setup-*.exe"
     )
+    $repo = $Repository.Trim('/')
+
+    if ([string]::IsNullOrWhiteSpace($MockFeedPath)) {
+        # 正式 GitHub 更新：直接走 releases/latest/download 与 releases/download 的静态下载，
+        # 不调用 api.github.com，避免匿名 API 每小时 60 次的限流（共享出口 IP 很容易触发）。
+        if ([string]::IsNullOrWhiteSpace($repo)) { throw "尚未配置更新仓库。" }
+        $manifestUrl = "https://github.com/$repo/releases/latest/download/latest.json"
+        $manifest = (Get-UpdaterText -Url $manifestUrl) | ConvertFrom-Json
+        if ($null -eq $manifest -or $null -eq $manifest.installer) {
+            throw "更新清单格式不正确。"
+        }
+        $version = ([string]$manifest.version).Trim()
+        if ([string]::IsNullOrWhiteSpace($version)) { throw "更新清单缺少版本号。" }
+        $tag = ([string]$manifest.tag).Trim()
+        if ([string]::IsNullOrWhiteSpace($tag)) { $tag = "v$version" }
+        $installer = $manifest.installer
+        $installerName = [string]$installer.name
+        if ([string]::IsNullOrWhiteSpace($installerName)) { throw "更新清单缺少安装包文件名。" }
+        $installerUrl = "https://github.com/$repo/releases/download/$tag/$installerName"
+        $sha256 = ([string]$installer.sha256).Trim().ToLowerInvariant()
+        if ($sha256 -notmatch '^[0-9a-f]{64}$') {
+            throw "更新清单缺少有效的安装包 SHA-256。"
+        }
+        return [pscustomobject]@{
+            Version = $version
+            TagName = $tag
+            PublishedAt = [string]$manifest.publishedAt
+            Notes = if ($null -ne $manifest.notes) { [string]$manifest.notes } else { "" }
+            InstallerName = $installerName
+            InstallerUrl = $installerUrl
+            InstallerSha256 = $sha256
+            InstallerSize = if ($null -ne $installer.size) { [long]$installer.size } else { 0 }
+            ReleaseUrl = "https://github.com/$repo/releases/tag/$tag"
+        }
+    }
+
+    # 测试/内网镜像模式：读取模拟的 GitHub Release JSON 与清单文件。
     $feedUrl = Get-UpdaterFeedUrl -Repository $Repository -MockFeedPath $MockFeedPath
     $rawRelease = Get-UpdaterText -Url $feedUrl
     $release = $rawRelease | ConvertFrom-Json
     if ($null -eq $release -or [string]::IsNullOrWhiteSpace([string]$release.tag_name)) {
         throw "更新源返回的数据无效（缺少版本标签）。"
     }
-
     $assets = @($release.assets)
     $manifestAsset = $assets | Where-Object { $_.name -eq "latest.json" } | Select-Object -First 1
-    if ($null -eq $manifestAsset) {
-        throw "更新源缺少 latest.json 更新清单。"
-    }
+    if ($null -eq $manifestAsset) { throw "更新源缺少 latest.json 更新清单。" }
     $manifest = (Get-UpdaterText -Url ([string]$manifestAsset.browser_download_url)) | ConvertFrom-Json
-    if ($null -eq $manifest -or $null -eq $manifest.installer) {
-        throw "更新清单格式不正确。"
-    }
-
+    if ($null -eq $manifest -or $null -eq $manifest.installer) { throw "更新清单格式不正确。" }
     $version = [string]$manifest.version
     if ([string]::IsNullOrWhiteSpace($version)) { $version = ([string]$release.tag_name).TrimStart("v", "V") }
     $installer = $manifest.installer
     $installerName = [string]$installer.name
     $installerAsset = $assets | Where-Object { $_.name -eq $installerName } | Select-Object -First 1
     $installerUrl = if ($null -ne $installerAsset) { [string]$installerAsset.browser_download_url } else { [string]$installer.url }
-    if ([string]::IsNullOrWhiteSpace($installerUrl)) {
-        throw "更新清单缺少安装包下载地址。"
-    }
+    if ([string]::IsNullOrWhiteSpace($installerUrl)) { throw "更新清单缺少安装包下载地址。" }
     $sha256 = ([string]$installer.sha256).Trim().ToLowerInvariant()
-    if ($sha256 -notmatch '^[0-9a-f]{64}$') {
-        throw "更新清单缺少有效的安装包 SHA-256。"
-    }
+    if ($sha256 -notmatch '^[0-9a-f]{64}$') { throw "更新清单缺少有效的安装包 SHA-256。" }
     return [pscustomobject]@{
         Version = $version
         TagName = [string]$release.tag_name
@@ -175,7 +235,7 @@ function Invoke-UpdateCheck {
         [System.IO.Directory]::CreateDirectory($downloadDir) | Out-Null
         $target = Join-Path $downloadDir $latest.InstallerName
         if (Test-Path -LiteralPath $target) {
-            $existingHash = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant()
+            $existingHash = Get-FileSha256Hex -Path $target
             if ($existingHash -ne $latest.InstallerSha256) {
                 Remove-Item -LiteralPath $target -Force -ErrorAction SilentlyContinue
             }
@@ -183,7 +243,7 @@ function Invoke-UpdateCheck {
         if (-not (Test-Path -LiteralPath $target)) {
             Save-UpdaterFile -Url $latest.InstallerUrl -Path $target
         }
-        $actualHash = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant()
+        $actualHash = Get-FileSha256Hex -Path $target
         if ($actualHash -ne $latest.InstallerSha256) {
             Remove-Item -LiteralPath $target -Force -ErrorAction SilentlyContinue
             throw "安装包校验失败（SHA-256 不匹配），已删除下载文件。"
@@ -223,7 +283,7 @@ function Invoke-UpdateApply {
     $lines.Add("$(Get-Date -Format o) update apply start")
     try {
         if (-not (Test-Path -LiteralPath $InstallerPath)) { throw "安装包不存在：$InstallerPath" }
-        $actualHash = (Get-FileHash -LiteralPath $InstallerPath -Algorithm SHA256).Hash.ToLowerInvariant()
+        $actualHash = Get-FileSha256Hex -Path $InstallerPath
         if ([string]::IsNullOrWhiteSpace($ExpectedSha256) -or $actualHash -ne $ExpectedSha256.ToLowerInvariant()) {
             throw "安装包 SHA-256 校验失败，已中止更新。"
         }
@@ -247,7 +307,7 @@ function Invoke-UpdateApply {
         $stopVoice = Join-Path $AppRoot "stop-voice-api.ps1"
         if (Test-Path -LiteralPath $stopVoice) {
             try {
-                $ps = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
+                $ps = Get-UpdateHostExe
                 & $ps -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File $stopVoice | Out-Null
                 $lines.Add("voice stopped")
             }

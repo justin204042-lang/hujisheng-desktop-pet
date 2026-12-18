@@ -1,8 +1,6 @@
 {
   "name": "槲寄生",
   "appTitle": "槲寄生桌宠",
-  "version": "14.0.0",
-  "versionLabel": "v14.0.0",
   "dataDirectory": "HujishengDesktopPet",
   "tempFilePrefix": "hujisheng",
   "voicePort": 9880,
@@ -88,5 +86,7 @@
     "checkOnStartup": true,
     "checkIntervalHours": 24,
     "autoDownload": true
-  }
+  },
+  "version": "14.0.1",
+  "versionLabel": "v14.0.1"
 }

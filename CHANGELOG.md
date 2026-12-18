@@ -1,5 +1,13 @@
 # 更新日志
 
+## v14.0.1 — 2026-12-18
+
+### 修复
+- **自动更新不再受 GitHub API 限流影响**：更新检查从 `api.github.com/repos/.../releases/latest` 改为直接下载 `https://github.com/<owner>/<repo>/releases/latest/download/latest.json`，安装包从 `releases/download/v<version>/<name>` 下载；共享出口 IP 触发匿名 60 次/小时限流时也能正常检查更新。
+- **修复自动更新 worker 在 Windows PowerShell 5.1 下校验失败**：更新 worker 优先使用当前 PowerShell 7 宿主；SHA-256 改用 .NET `SHA256` 计算，不再依赖 `Get-FileHash` cmdlet，避免子进程继承 PowerShell 7 的 `PSModulePath` 时出现“无法识别 Get-FileHash”。
+- 更新下载完成后会清理 `%LOCALAPPDATA%\HujishengDesktopPet\updates\<version>\` 安装包缓存，避免每次更新累积约 118MB。
+- 移除遗留的 `app\voice-lite\runtime.json`（旧版本机绝对路径，不参与运行），仓库与安装包内不再包含该文件。
+
 ## v14.0.0 — 2026-12-18
 
 首个独立发行版：安装包、卸载程序与 GitHub Releases 自动更新；从旧版 v13.7 的目录式脚本升级为独立软件。

@@ -2,7 +2,7 @@
 
 独立 Windows 桌面宠物：静态立绘 + 左右散步 GIF + 本地离线英文语音 + AI 对话 + 待办/提醒/倒计时 + 安装包 + GitHub Releases 自动更新。
 
-**快速使用：** 双击 `dist\HujishengPet-Setup-14.0.0.exe` 安装，之后双击桌面「槲寄生桌宠」。完整操作见 [使用说明.md](使用说明.md)。
+**快速使用：** 双击 `dist\HujishengPet-Setup-14.0.1.exe` 安装，之后双击桌面「槲寄生桌宠」。完整操作见 [使用说明.md](使用说明.md)。
 
 ## 功能
 
@@ -65,8 +65,8 @@ pwsh -NoProfile -STA -ExecutionPolicy Bypass -File .\app\hujisheng-pet.ps1 -Quic
 ### 更新原理
 
 - 版本唯一来源：`app\VERSION`（`Get-AppVersion` 优先读取；旧用户配置不会引起更新循环）。`scripts\set-version.ps1 -Version x.y.z` 同步 `VERSION`、模板 profile、主脚本内置默认档案与 `.iss`。
-- `updater.ps1` 读取 `https://api.github.com/repos/<owner>/<repo>/releases/latest` 与 Release 资产 `latest.json`；比较版本，下载 `HujishengPet-Setup-<version>.exe` 到 `%LOCALAPPDATA%\HujishengDesktopPet\updates\<version>\`，校验 SHA-256 与大小。
-- `update-worker.ps1` 等待主进程退出 → 停 9880 语音服务 → 静默运行安装包（`/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /FORCECLOSEAPPLICATIONS /CURRENTUSER`）→ 自动重新启动 `HujishengPet.exe`。
+- `updater.ps1` 直接下载 `https://github.com/<owner>/<repo>/releases/latest/download/latest.json`（不调用 `api.github.com`，不受匿名 60 次/小时限流影响）；比较版本，从 `releases/download/v<version>/HujishengPet-Setup-<version>.exe` 下载到 `%LOCALAPPDATA%\HujishengDesktopPet\updates\<version>\`，校验 SHA-256 与大小。
+- `update-worker.ps1` 等待主进程退出 → 停 9880 语音服务 → 静默运行安装包（`/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /FORCECLOSEAPPLICATIONS /CURRENTUSER`）→ 清理安装包缓存 → 自动重新启动 `HujishengPet.exe`。
 - 固定 AppId 原地升级，用户数据在 `%LOCALAPPDATA%\HujishengDesktopPet`，安装包不包含用户配置/密钥。
 - 启动后 4.5 秒检查一次（按 `update.checkIntervalHours` 限制频率，默认 24h）；也可右键 →「检查更新」；公开仓库无需 Token。测试更新检查可设 `DESKTOP_PET_UPDATE_FEED` 指向本地 `release.json`。
 

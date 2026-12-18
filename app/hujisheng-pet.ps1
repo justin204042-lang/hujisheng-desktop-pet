@@ -936,8 +936,8 @@ function Get-DefaultPetProfile {
     return [ordered]@{
         name = "槲寄生"
         appTitle = "槲寄生桌宠"
-        version = "14.0.0"
-        versionLabel = "v14.0.0"
+        version = "14.0.1"
+        versionLabel = "v14.0.1"
         dataDirectory = "HujishengDesktopPet"
         tempFilePrefix = "hujisheng"
         voicePort = 9880
@@ -7759,7 +7759,7 @@ function Start-AppUpdateCheck {
     if (-not [string]::IsNullOrWhiteSpace($feedOverride)) { $argLine += " -MockFeedPath `"$feedOverride`"" }
     if ($autoDownload -or $Manual) { $argLine += " -AutoDownload" }
     try {
-        $psExe = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
+        $psExe = Get-UpdateHostExe
         $script:UpdateCheckProcess = Start-Process -FilePath $psExe -ArgumentList $argLine -WindowStyle Hidden `
             -RedirectStandardOutput $outLog -RedirectStandardError $errLog -PassThru
         $script:UpdateCheckResultPath = $resultPath
@@ -7812,7 +7812,7 @@ function Start-AppUpdateInstall {
         " -AppRoot `"$PSScriptRoot`" -DataRoot `"$script:DataRoot`"" +
         " -InstallerPath `"$installerPath`" -ExpectedSha256 `"$($info.installerSha256)`" -PetPid $PID"
     try {
-        $psExe = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
+        $psExe = Get-UpdateHostExe
         $applyOut = Join-Path (Join-Path $script:DataRoot "update") "apply.out.log"
         $applyErr = Join-Path (Join-Path $script:DataRoot "update") "apply.err.log"
         Start-Process -FilePath $psExe -ArgumentList $argLine -WindowStyle Hidden `

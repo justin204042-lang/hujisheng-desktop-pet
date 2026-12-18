@@ -1,7 +1,7 @@
 ; 槲寄生桌宠 - Inno Setup 安装脚本
 ; 编译：ISCC.exe /DAppVersion=14.0.0 installer\HujishengPet.iss
 #ifndef AppVersion
-  #define AppVersion "14.0.0"
+  #define AppVersion "14.0.1"
 #endif
 #define MyAppName "槲寄生桌宠"
 #define MyAppPublisher "Justin"

@@ -1,5 +1,10 @@
 # 更新日志
 
+## v14.0.2 — 2026-12-18
+
+### 修复
+- **对话联调测试不再污染正式设置**：`ConversationSmokeTest` / `QuickChatSmokeTest` 在复用正式 API 配置时，改为把 `settings.json`、`todos.json`、`reminders.json` 一并写入 `voice-runtime\smoke-settings`；此前 `QuickChatSmokeTest` 调整宠物尺寸会调用 `Save-Settings`，把正式设置的语音开关/位置/尺寸改掉。
+
 ## v14.0.1 — 2026-12-18
 
 ### 修复

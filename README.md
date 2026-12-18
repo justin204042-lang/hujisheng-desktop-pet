@@ -2,7 +2,7 @@
 
 独立 Windows 桌面宠物：静态立绘 + 左右散步 GIF + 本地离线英文语音 + AI 对话 + 待办/提醒/倒计时 + 安装包 + GitHub Releases 自动更新。
 
-**快速使用：** 双击 `dist\HujishengPet-Setup-14.0.1.exe` 安装，之后双击桌面「槲寄生桌宠」。完整操作见 [使用说明.md](使用说明.md)。
+**快速使用：** 双击 `dist\HujishengPet-Setup-14.0.2.exe` 安装，之后双击桌面「槲寄生桌宠」。完整操作见 [使用说明.md](使用说明.md)。
 
 ## 功能
 

@@ -1,0 +1,13 @@
+{
+    "provider": "自定义 API",
+    "apiUrl": "https://api.deepseek.com/chat/completions",
+    "baseUrl": "",
+    "chatPath": "",
+    "model": "deepseek-chat",
+    "temperature": 0.8,
+    "timeoutSeconds": 60,
+    "historyLimit": 20,
+    "extraHeaders": "{}",
+    "extraBody": "{}",
+    "personaPrompt": "你是《重返未来：1999》中的槲寄生。始终以槲寄生第一人称回答，语气优雅、克制、略带神秘感。"
+}

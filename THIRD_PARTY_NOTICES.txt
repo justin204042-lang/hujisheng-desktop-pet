@@ -1,0 +1,30 @@
+槲寄生桌宠 第三方组件与许可说明
+================================
+
+本安装包内含以下第三方组件，仅用于本地离线语音合成与 AI 接口调用：
+
+1. Python 3.10.11 Embeddable Package (Windows amd64)
+   许可：Python Software Foundation License Version 2
+   来源：https://www.python.org/downloads/release/python-31011/
+   说明：未修改的官方嵌入式发行版，仅增加 sitecustomize.py 以隔离用户 site-packages。
+
+2. piper-tts 1.9.2 (OHF-Voice/piper1-gpl)
+   许可：GNU General Public License v3.0（详见随附的包元数据 / 项目仓库）
+   来源：https://github.com/OHF-Voice/piper1-gpl
+   说明：本地 Piper/VITS ONNX 推理及 espeak-ng 音素化；未修改推理引擎。
+
+3. onnxruntime 1.23.2
+   许可：MIT License
+   来源：https://github.com/microsoft/onnxruntime
+
+4. NumPy 2.2.6
+   许可：BSD-3-Clause
+   来源：https://numpy.org/
+
+5. 其他随 piper-tts / onnxruntime 引入的依赖：pathvalidate、flatbuffers、protobuf、packaging、coloredlogs、humanfriendly、pyreadline3 等，其许可证随各自包保留在 runtime\\Lib\\site-packages\\*.dist-info 中。
+
+6. 语音模型：槲寄生 Piper 英文模型 v2（hujisheng v2，蒸馏自 GPT-SoVITS 老师模型），仅随本桌宠分发推理所需的 ONNX 与配置 JSON；不含训练权重和参考音。
+
+完整许可文本与包元数据位于 `runtime\Lib\site-packages\` 各 `.dist-info` 目录，以及 `runtime\LICENSE.txt`（Python 许可）。
+
+本项目的源代码与安装脚本不包含任何第三方 API 的密钥或个人账号数据。

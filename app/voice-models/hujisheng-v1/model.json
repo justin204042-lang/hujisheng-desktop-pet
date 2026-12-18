@@ -1,0 +1,15 @@
+﻿{
+    "id":  "hujisheng-v1",
+    "displayName":  "槲寄生",
+    "version":  "v2Pro",
+    "gptWeights":  "hujisheng-v1.ckpt",
+    "sovitsWeights":  "hujisheng-v1.pth",
+    "referenceAudio":  "reference.wav",
+    "referenceText":  "reference.txt",
+    "referenceLanguage":  "en",
+    "targetLanguage":  "en",
+    "apiUrl":  "http://127.0.0.1:9880",
+    "engine":  "piper",
+    "modelFile":  "model.onnx",
+    "configFile":  "model.onnx.json"
+}

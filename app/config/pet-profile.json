@@ -1,0 +1,92 @@
+{
+  "name": "槲寄生",
+  "appTitle": "槲寄生桌宠",
+  "version": "14.0.0",
+  "versionLabel": "v14.0.0",
+  "dataDirectory": "HujishengDesktopPet",
+  "tempFilePrefix": "hujisheng",
+  "voicePort": 9880,
+  "modelId": "hujisheng-v1",
+  "art": {
+    "mode": "image",
+    "idleImage": "assets\\hujisheng.png",
+    "walkLeft": "散步向左.gif",
+    "walkRight": "散步向右.gif",
+    "idleFramesDir": "assets\\frames\\idle",
+    "frameIntervalMs": 83
+  },
+  "ui": {
+    "settingsSubtitle": "连接你的 AI 服务，并定义槲寄生如何说话",
+    "personaLabel": "槲寄生角色设定",
+    "personaHint": "每次对话都会发送角色设定；空闲主动说话只播放预生成语音库，不调用 AI。",
+    "voiceLibraryTitle": "语音库与存储",
+    "voiceLibrarySubtitle": "管理槲寄生的声音资产与本地存储",
+    "chatTitle": "与槲寄生对话",
+    "chatSubtitle": "静下来，说说你想说的话",
+    "chatPlaceholder": "输入你想对槲寄生说的话...",
+    "quickPlaceholder": "对槲寄生说点什么...",
+    "speakerSelf": "你",
+    "speakerZh": "槲寄生｜中文",
+    "speakerEn": "槲寄生｜原文",
+    "chatCleared": "本地聊天记录已清除。",
+    "todoEmptyTitle": "清清爽爽",
+    "todoEmptySubtitle": "今天还没有待办，在下方写下第一件事，槲寄生帮你记着",
+    "reminderDialogSubtitle": "到点槲寄生会轻声提醒你",
+    "reminderDialogHint": "到点后槲寄生会用自己的语气，把这件事轻轻说给你听。",
+    "countdownDialogSubtitle": "设定一段专注时光，槲寄生陪你",
+    "countdownCaption": "让槲寄生陪你专注一段时光",
+    "reminderManagerSubtitle": "到点槲寄生会轻声唤醒你",
+    "reminderEmptyTitle": "还没有任何提醒",
+    "reminderEmptySubtitle": "点击右下角「添加提醒」，槲寄生会记住时间，到点轻声唤你"
+  },
+  "prompts": {
+    "reminderWording": "用户设置了一个定时提醒。请以槲寄生的口吻，结合提醒内容，说一句提醒用户的话。必须只返回严格 JSON，格式固定为 {\"zh\":\"简体中文\",\"en\":\"自然英文\"}。",
+    "translateToZh": "把用户提供的文本翻译成简体中文。只输出译文，不要解释。",
+    "translateToEn": "Translate the user's text into natural English. Output only the translation."
+  },
+  "language": {
+    "mode": "foreign",
+    "foreignName": "英文",
+    "ttsCode": "en",
+    "extraRequirement": ""
+  },
+  "replies": {
+    "reminderConfirmed": "好的，{time} 提醒你：{label}。",
+    "reminderConfirmedEn": "Noted. I'll remind you at {time}.",
+    "reminderNoLabel": "想让我提醒你做什么呢？比如「15 分钟后提醒我喝水」。",
+    "reminderNoLabelEn": "Tell me what to remind you of. For example, remind me to drink water in 15 minutes.",
+    "reminderBubblePending": "已设置提醒：{time} {label}（语音生成中）",
+    "reminderBubble": "已设置提醒：{time} {label}",
+    "countdownDialogStarted": "好的，{minutes} 分钟后我叫你。",
+    "countdownDialogStartedLabeled": "好的，「{label}」{minutes} 分钟，到点我叫你。",
+    "countdownCommandStarted": "好的，「{label}」倒计时 {minutes} 分钟，到点我叫你。",
+    "countdownCommandStartedEn": "Got it. A {minutes}-minute timer is set.",
+    "commandNotUnderstood": "嗯…我没太听懂，试试「倒计时 25 分钟」或「15 分钟后提醒我喝水」吧。",
+    "commandNotUnderstoodEn": "I didn't quite catch that. Try a 25-minute timer, or remind me in 15 minutes.",
+    "busy": "上一句话还在回应中，请稍等片刻。",
+    "connectFailed": "连接失败：{message}",
+    "voiceNotReady": "语音未就绪，本条以文字显示",
+    "farewellFallback": "愿你前路温柔，后会有期。",
+    "countdownDoneZh": "时间到了。",
+    "countdownDoneEn": "Time is up."
+  },
+  "behavior": {
+    "greetingDelayMs": 900,
+    "bubbleDurationMs": 8000,
+    "autoWalkMinMinutes": 25,
+    "autoWalkMaxMinutes": 35,
+    "autoWalkDurationMinSeconds": 5,
+    "autoWalkDurationMaxSeconds": 9,
+    "reminderDefaultOffsetMinutes": 5,
+    "windowDefaultWidth": 70,
+    "windowDefaultHeight": 158,
+    "windowMinWidth": 58,
+    "windowMaxWidth": 96
+  },
+  "update": {
+    "repository": "justin204042-lang/hujisheng-desktop-pet",
+    "checkOnStartup": true,
+    "checkIntervalHours": 24,
+    "autoDownload": true
+  }
+}

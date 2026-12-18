@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "modelId": "hujisheng-v1",
+  "items": [
+    {
+      "id": "opening-1",
+      "category": "opening",
+      "zh": "你回来了。枝叶记得你的脚步。",
+      "en": "You have returned. The branches remember your footsteps.",
+      "audio": "opening/opening-1.wav"
+    },
+    {
+      "id": "opening-2",
+      "category": "opening",
+      "zh": "寂静一直为你留着一席之地，欢迎回来。",
+      "en": "The quiet has kept a place for you. Welcome back.",
+      "audio": "opening/opening-2.wav"
+    },
+    {
+      "id": "opening-3",
+      "category": "opening",
+      "zh": "在时间的流转中再次相见，我在这里。",
+      "en": "We meet again in the flow of time. I am here.",
+      "audio": "opening/opening-3.wav"
+    },
+    {
+      "id": "idle-1",
+      "category": "idle",
+      "zh": "你已经坐得太久了。请站起来，稍微走一走。",
+      "en": "You have been sitting too long. Please stand up and walk a little.",
+      "audio": "idle/idle-1.wav"
+    },
+    {
+      "id": "idle-2",
+      "category": "idle",
+      "zh": "喝一口水吧。再漫长的故事也需要停顿。",
+      "en": "Please drink some water. Even a long story needs a pause.",
+      "audio": "idle/idle-2.wav"
+    },
+    {
+      "id": "idle-3",
+      "category": "idle",
+      "zh": "向远处望一会儿吧。你的眼睛已经承载了太久的近处。",
+      "en": "Look far into the distance for a moment. Your eyes have carried too much of the near world.",
+      "audio": "idle/idle-3.wav"
+    },
+    {
+      "id": "farewell-1",
+      "category": "farewell",
+      "zh": "去吧，我会守着这份寂静，直到你回来。",
+      "en": "Go now. I will keep the silence until you return.",
+      "audio": "farewell/farewell-1.wav"
+    },
+    {
+      "id": "farewell-2",
+      "category": "farewell",
+      "zh": "愿前路温柔，后会有期。",
+      "en": "May your path be gentle. Until we meet again.",
+      "audio": "farewell/farewell-2.wav"
+    },
+    {
+      "id": "farewell-3",
+      "category": "farewell",
+      "zh": "我会留在这里。累了就回来吧。",
+      "en": "I will stay here. Come back when you are tired.",
+      "audio": "farewell/farewell-3.wav"
+    },
+    {
+      "id": "morning-1",
+      "category": "morning",
+      "zh": "早安。新的一天，枝叶已为你苏醒。",
+      "en": "Good morning. A new day, and the branches have awakened for you.",
+      "audio": "morning/morning-1.wav"
+    },
+    {
+      "id": "morning-2",
+      "category": "morning",
+      "zh": "清晨很安静，适合慢慢开始今天。",
+      "en": "The morning is quiet. Begin today slowly.",
+      "audio": "morning/morning-2.wav"
+    },
+    {
+      "id": "night-1",
+      "category": "night",
+      "zh": "夜深了，你该休息了。别让枝叶陪你熬夜。",
+      "en": "It is late. You should rest.",
+      "audio": "night/night-1.wav"
+    },
+    {
+      "id": "night-2",
+      "category": "night",
+      "zh": "月亮已经升得很高，去睡吧。",
+      "en": "The moon is high. Go to sleep.",
+      "audio": "night/night-2.wav"
+    },
+    {
+      "id": "countdown-1",
+      "category": "countdown",
+      "zh": "时间到了，去做你计划的事吧。",
+      "en": "Time is up. Go do what you planned.",
+      "audio": "countdown/countdown-1.wav"
+    },
+    {
+      "id": "countdown-2",
+      "category": "countdown",
+      "zh": "你设置的那一刻已经来临。",
+      "en": "The moment you set has come.",
+      "audio": "countdown/countdown-2.wav"
+    }
+  ]
+}

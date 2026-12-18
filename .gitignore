@@ -1,0 +1,37 @@
+# 密钥与个人数据：绝不进入 Git 或安装包
+deepseek-key.txt
+deepseek-secret.xml
+ai-secret.xml
+**/deepseek-key.txt
+**/deepseek-secret.xml
+**/ai-secret.xml
+**/chat-history.json
+**/settings.json
+**/todos.json
+**/reminders.json
+**/deepseek-*.bak*
+.env
+.env.*
+*.pem
+*.pfx
+*.p12
+*.key
+
+# 运行环境与构建产物
+app/runtime/
+app/voice-runtime/
+**/__pycache__/
+*.pyc
+build/
+dist/
+tests/.test-data/
+*.log
+*.pid
+*.bak-*
+*.tmp
+*.download
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store
